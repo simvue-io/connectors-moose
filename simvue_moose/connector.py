@@ -662,7 +662,7 @@ class MooseRun(WrappedRun):
             return
 
         metric_time = csv_data.pop("time", None)
-        metric_step = csv_data.pop("step", None)
+        metric_step = csv_data.pop("step", None) or sim_metadata.get("row_number", None)
         timestamp = sim_metadata.get("timestamp", "").replace(" ", "T")
 
         if self._dt and metric_step is None:
